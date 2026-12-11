@@ -84,9 +84,9 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
 <section id="sedi">
  <h1>Cutoff di oggi</h1><p class="sub" id="meta">Caricamento…</p>
  <div class="card"><div class="seg" id="corso2" style="margin-bottom:10px"><button data-v="med" class="on">Medicina</button><button data-v="odo">Odontoiatria</button><button data-v="vet">Veterinaria</button></div>
-  <select id="ord" aria-label="Ordina" style="width:100%"><option value="c">Ordina per cutoff e posti occupati</option><option value="n">Ordina per nome</option></select></div>
+  <select id="ord" aria-label="Ordina" style="width:100%"><option value="c">Ordina per cutoff</option><option value="n">Ordina per nome</option></select></div>
  <div class="card" id="list"></div>
- <p class="note">Calcolato solo su chi ha risposto. Il cutoff compare quando i posti di una sede sono tutti occupati: è il voto dell'ultimo entrato. Non è la graduatoria ufficiale.</p>
+ <p class="note">Calcolato solo su chi ha risposto. Il numero è il voto dell'ultimo entrato oggi: se ci sono ancora posti liberi, può entrare anche chi ha meno. Non è la graduatoria ufficiale.</p>
 </section>
 
 <details><summary>Come si calcola e privacy</summary>
@@ -197,9 +197,9 @@ async function elenco(){
   const d=await dati(c,cont),mia=stato.salvata?.corso===c?stato.salvata.prefs[0]:null;
   $('#meta').textContent=`${int(d.n)} rispost${d.n===1?'a':'e'} (${int(d.uff)} con voti ufficiali) · ${cont==='ue'?'UE e residenti':'non UE all\'estero'}`;
   const pieno=x=>x.occupati>=x.posti, righe=Object.values(d.info);
-  righe.sort($('#ord').value==='n'?(a,b)=>a.nome.localeCompare(b.nome,'it'):(a,b)=>pieno(b)-pieno(a)||(pieno(a)?b.ultimo-a.ultimo:b.occupati/b.posti-a.occupati/a.posti)||a.nome.localeCompare(b.nome,'it'));
+  righe.sort($('#ord').value==='n'?(a,b)=>a.nome.localeCompare(b.nome,'it'):(a,b)=>pieno(b)-pieno(a)||(b.ultimo??-1)-(a.ultimo??-1)||a.nome.localeCompare(b.nome,'it'));
   $('#list').innerHTML=righe.map(x=>{
-    const v=pieno(x)?fmt(x.ultimo)+'<small>cutoff</small>':'<span class="pill">posti liberi</span><small>'+(x.ultimo===null?'nessuno per ora':'ultimo entrato '+fmt(x.ultimo))+'</small>';
+    const v=(x.ultimo===null?'—':fmt(x.ultimo))+'<small>'+(pieno(x)?'cutoff':'posti liberi')+'</small>';
     return `<div class="row ${x.id===mia?'me':''}"><div><strong>${x.nome}</strong>${x.id===mia?' <span class="pill">tua 1ª</span>':''}<br><small>${x.occupati} di ${x.posti} posti occupati · ${x.prime} ${x.prime===1?'la mette prima':'la mettono prima'}</small></div><div class="v">${v}</div></div>`}).join('');
 }
 $('#ord').onchange=()=>elenco().catch(guasto);
