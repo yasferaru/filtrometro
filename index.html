@@ -54,6 +54,15 @@ section{display:none}section.on{display:block}
 details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:8px}summary{cursor:pointer;text-align:center}
 .voto input::placeholder{color:#b4b7cc}
 @media (prefers-reduced-motion:no-preference){section.on{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.row[data-id]{cursor:pointer}.row[data-id] strong::after{content:' ›';color:var(--blue)}.row.aperta strong::after{content:' ⌄'}
+.voti-sede{max-height:360px;overflow-y:auto;position:relative;background:var(--bg);border-radius:12px;padding:4px 12px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.voti-sede div{display:flex;justify-content:space-between;padding:5px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.voti-sede div span:first-child{color:var(--mut)}
+.voti-sede .tu{background:var(--lime);border-radius:8px;font-weight:800}.voti-sede .tu span{color:var(--ink)}
+.voti-sede .linea{justify-content:center;color:var(--no);font-weight:800;border-top:3px solid var(--no);border-bottom:0;text-align:center}
+.voti-sede .linea span:first-child{color:var(--no)}
+.voti-sede .libero{justify-content:center;color:var(--ok);font-weight:700;border-bottom:0}.voti-sede .libero span:first-child{color:var(--ok)}
+.voti-sede .fuori{opacity:.6}
 </style></head><body><main>
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#17183B"/><path d="M7 8h16l-6 7.5V22l-4-2v-4.500z" fill="#CCF35A"/></svg>Filtrometro</div><span class="tag">2026/27</span></header>
 
@@ -74,6 +83,7 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
 
 <section id="res">
  <div class="card" style="margin-top:6px"><span class="pill" id="vpill"></span><div class="big" id="where"></div><small style="color:var(--mut)" id="why"></small></div>
+ <div class="card" id="scelte"></div>
  <div class="two" id="stats"><div class="card"><small>Il tuo punteggio</small><b id="s2">—</b></div><div class="card"><small>La tua posizione</small><b id="pos">—</b><small id="posn"></small></div></div>
  <div class="card" id="mine"><span class="lbl">Salva il tuo link personale</span><p class="sub" style="margin:0 0 8px">Ti serve per aggiornare i voti il 23 dicembre. Non mandarlo ad altri: chi ce l'ha può modificare la tua risposta.</p>
   <div class="tools"><button class="link" id="copy">Copia link personale</button><button class="link" id="edit">Modifica i voti</button><button class="link" id="del" style="color:var(--no)">Cancella la mia risposta</button></div></div>
@@ -86,7 +96,7 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
  <div class="card"><div class="seg" id="corso2" style="margin-bottom:10px"><button data-v="med" class="on">Medicina</button><button data-v="odo">Odontoiatria</button><button data-v="vet">Veterinaria</button></div>
   <select id="ord" aria-label="Ordina" style="width:100%"><option value="c">Ordina per cutoff</option><option value="n">Ordina per nome</option></select></div>
  <div class="card" id="list"></div>
- <p class="note">Calcolato solo su chi ha risposto. Il numero è il voto dell'ultimo entrato oggi: se ci sono ancora posti liberi, può entrare anche chi ha meno. Non è la graduatoria ufficiale.</p>
+ <p class="note">Tocca una sede per vedere tutti i voti.<br>Calcolato solo su chi ha risposto. Il numero è il voto dell'ultimo entrato oggi: se ci sono ancora posti liberi, può entrare anche chi ha meno. Non è la graduatoria ufficiale.</p>
 </section>
 
 <details><summary>Come si calcola e privacy</summary>
@@ -117,11 +127,11 @@ function punteggio(v){const ok=v.filter(x=>x!==null&&x>=18);return ok.length?Mat
 /* ---------- calcolo ---------- */
 // come la graduatoria vera: in ordine di punteggio, ognuno nella prima sede della lista con un posto libero
 function calcola(corso,cont,righe){
-  const info={}; for(const s of SEDI[corso]){const posti=cont==='ue'?s[2]:s[3]; if(posti>0) info[s[0]]={id:s[0],nome:s[1],posti,occupati:0,prime:0,ultimo:null}}
+  const info={}; for(const s of SEDI[corso]){const posti=cont==='ue'?s[2]:s[3]; if(posti>0) info[s[0]]={id:s[0],nome:s[1],posti,occupati:0,prime:0,ultimo:null,entrati:[],fuori:[]}}
   const persone=righe.map(r=>({s:punteggio([r[0],r[1],r[2]].map(x=>x===null?null:+x)),prefs:r[4],sede:null})).filter(p=>p.s>0).sort((a,b)=>b.s-a.s);
   for(const p of persone){
     if(info[p.prefs[0]]) info[p.prefs[0]].prime++;
-    for(const id of p.prefs){const x=info[id]; if(x&&x.occupati<x.posti){x.occupati++;x.ultimo=p.s;p.sede=id;break}}
+    for(const id of p.prefs){const x=info[id]; if(!x)continue; if(x.occupati<x.posti){x.occupati++;x.ultimo=p.s;x.entrati.push(p.s);p.sede=id;break} x.fuori.push(p.s)}
   }
   return {info,persone,n:righe.length,uff:righe.filter(r=>r[3]).length};
 }
@@ -180,28 +190,61 @@ $('#go').onclick=async()=>{
 /* ---------- risultato ---------- */
 async function risultato(){
   const m=stato.salvata,pill=(t,c)=>{$('#vpill').textContent=t;$('#vpill').className='pill '+c};
-  $('#mine').style.display=$('#stats').style.display=m?'':'none';
+  $('#mine').style.display=$('#stats').style.display=m?'':'none';$('#scelte').style.display='none';
   if(!m){pill('Ancora niente','q');$('#where').textContent='Inserisci i tuoi voti';$('#why').textContent='Poi qui vedi dove entreresti.';return}
   $('#s2').textContent=m.s?fmt(m.s):'—';$('#pos').textContent='—';$('#posn').textContent='';
   const d=await dati(m.corso,m.cont);
   if(!m.s){pill('Fuori graduatoria','no');$('#where').textContent='Serve almeno un 18';$('#why').textContent='La tua risposta è salvata: aggiornala dopo il secondo appello.';return}
   $('#pos').textContent=int(d.persone.filter(p=>p.s>m.s).length+1);$('#posn').textContent='su '+int(d.persone.length)+' risposte in graduatoria';
   const io=d.persone.find(p=>p.s===m.s&&p.prefs.join()===m.prefs.join()), x=io&&d.info[io.sede];
-  if(x){pill('Oggi entreresti','');$('#where').textContent=x.nome;$('#why').textContent=`La tua ${m.prefs.indexOf(x.id)+1}ª scelta, tra chi ha risposto finora (${int(d.n)} persone). Con più risposte può cambiare.`;return}
+  $('#scelte').style.display='';
+  const quale=x?m.prefs.indexOf(x.id):m.prefs.length;
+  $('#scelte').innerHTML='<span class="lbl">Le tue scelte</span>'+m.prefs.map((id,i)=>{const y=d.info[id];if(!y)return'';
+    const stato_=i===quale?'<span class="pill">entri qui</span>':i<quale?'<span class="pill no">piena</span><small>cutoff '+fmt(y.ultimo)+'</small>':'<small>non serve: entri prima</small>';
+    return `<div class="row ${i===quale?'me':''}"><div><strong>${i+1}ª · ${y.nome}</strong></div><div class="v">${stato_}</div></div>`}).join('');
+  if(x){pill(`Oggi entreresti nella tua ${quale+1}ª scelta`,'');$('#where').textContent=x.nome;$('#why').textContent=`Tra chi ha risposto finora (${int(d.n)} persone). Con più risposte può cambiare.`;return}
   pill('Oggi saresti fuori','no');$('#where').textContent='Nessuna delle tue sedi';$('#why').textContent='Sono già piene con punteggi più alti. Prova ad aggiungerne altre con "Modifica i voti".';
 }
 
 /* ---------- sedi ---------- */
+// elenco dei voti di una sede: chi entra, la linea dell'ultimo posto, chi la voleva ma resta fuori
+function votiSede(x,d,m){
+  const io=m&&d.persone.find(p=>p.s===m.s&&p.prefs.join()===m.prefs.join());
+  const dentro=io&&io.sede===x.id, respinto=io&&!dentro&&m.prefs.includes(x.id)&&(io.sede===null||m.prefs.indexOf(x.id)<m.prefs.indexOf(io.sede));
+  let messo=!m||!m.s;
+  const riga=(n,v,cl)=>`<div class="${cl}"><span>${n}</span><span>${fmt(v)}</span></div>`;
+  const lista=(voti,da,cl,mio)=>{let h='';voti.forEach((v,i)=>{
+    if(!messo&&mio&&v===m.s){messo=true;h+=riga((i+da)+' · tu',v,cl+' tu');return}
+    if(!messo&&!dentro&&!respinto&&v<m.s){messo=true;h+=riga('il tuo voto',m.s,'tu')}
+    h+=riga(i+da,v,cl)});return h};
+  let h=lista(x.entrati,1,'',dentro);
+  const pieno=x.occupati>=x.posti;
+  if(!messo&&!dentro&&!respinto&&!pieno){messo=true;h+=riga('il tuo voto',m.s,'tu')}
+  h+=pieno?`<div class="linea">ultimo posto (${x.posti}) · sotto sono fuori</div>`:`<div class="libero">${x.posti-x.occupati} posti ancora liberi</div>`;
+  h+=lista(x.fuori,x.posti+1,'fuori',respinto);
+  if(!messo&&!dentro&&!respinto)h+=riga('il tuo voto',m.s,'tu');
+  return `<div class="voti-sede">${h}</div>`;
+}
 async function elenco(){
   const c=stato.vista,cont=stato.salvata?.corso===c?stato.salvata.cont:stato.cont;segna('corso2',c);
   const d=await dati(c,cont),mia=stato.salvata?.corso===c?stato.salvata.prefs[0]:null;
   $('#meta').textContent=`${int(d.n)} rispost${d.n===1?'a':'e'} (${int(d.uff)} con voti ufficiali) · ${cont==='ue'?'UE e residenti':'non UE all\'estero'}`;
   const pieno=x=>x.occupati>=x.posti, righe=Object.values(d.info);
   righe.sort($('#ord').value==='n'?(a,b)=>a.nome.localeCompare(b.nome,'it'):(a,b)=>pieno(b)-pieno(a)||(b.ultimo??-1)-(a.ultimo??-1)||a.nome.localeCompare(b.nome,'it'));
+  const m=stato.salvata?.corso===c?stato.salvata:null;
+  const io=m&&d.persone.find(p=>p.s===m.s&&p.prefs.join()===m.prefs.join());
   $('#list').innerHTML=righe.map(x=>{
-    const v=(x.ultimo===null?'—':fmt(x.ultimo))+'<small>'+(pieno(x)?'cutoff':'posti liberi')+'</small>';
-    return `<div class="row ${x.id===mia?'me':''}"><div><strong>${x.nome}</strong>${x.id===mia?' <span class="pill">tua 1ª</span>':''}<br><small>${x.occupati} di ${x.posti} posti occupati · ${x.prime} ${x.prime===1?'la mette prima':'la mettono prima'}</small></div><div class="v">${v}</div></div>`}).join('');
+    const v=(x.ultimo===null?'—':fmt(x.ultimo))+'<small>'+(pieno(x)?'cutoff':x.ultimo===null?'posti liberi':'ultimo voto<br>posti liberi')+'</small>';
+    const ap=x.id===stato.aperta;
+    return `<div class="row ${x.id===(io?io.sede:mia)?'me':''} ${ap?'aperta':''}" data-id="${x.id}" role="button" tabindex="0" aria-expanded="${ap}"><div><strong>${x.nome}</strong>${io&&x.id===io.sede?` <span class="pill">entri qui · ${m.prefs.indexOf(x.id)+1}ª scelta</span>`:m&&m.prefs.includes(x.id)?` <span class="pill q">tua ${m.prefs.indexOf(x.id)+1}ª</span>`:''}<br><small>${x.occupati} di ${x.posti} posti occupati · ${x.prime} ${x.prime===1?'la mette prima':'la mettono prima'}</small></div><div class="v">${v}</div></div>${ap?votiSede(x,d,m):''}`}).join('');
+  const box=$('.voti-sede'),tu=box&&box.querySelector('.tu'); if(tu)box.scrollTop=Math.max(0,tu.offsetTop-150);
 }
+async function apri(e){
+  const r=e.target.closest('.row[data-id]'); if(!r)return;
+  stato.aperta=stato.aperta===r.dataset.id?null:r.dataset.id; await elenco().catch(guasto);
+  $(`.row[data-id="${r.dataset.id}"]`)?.focus({preventScroll:true});
+}
+$('#list').onclick=apri; $('#list').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();apri(e)}};
 $('#ord').onchange=()=>elenco().catch(guasto);
 $('#corso2').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato.vista=b.dataset.v;elenco().catch(guasto)};
 
@@ -227,4 +270,3 @@ mostraPrefs();mostraVoti();
   $('#go').textContent='Aggiorna la mia risposta';vai('res');
 }catch(e){$('#err').textContent='Il database non risponde: riprova tra poco.'}})();
 </script></body></html>
-
