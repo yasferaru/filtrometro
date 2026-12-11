@@ -1,0 +1,229 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filtrometro · semestre filtro 2026/27</title>
+<meta name="description" content="Dove entreresti con i tuoi voti? Stima anonima dei cutoff del semestre filtro, fatta dagli studenti.">
+<meta property="og:title" content="Filtrometro"><meta property="og:description" content="Inserisci i voti del semestre filtro e guarda i cutoff stimati sede per sede. Anonimo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='9' fill='%2317183B'/%3E%3Cpath d='M7 8h16l-6 7.5V22l-4-2v-4.5z' fill='%23CCF35A'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#EEF0FA;--card:#fff;--ink:#17183B;--mut:#6B6F8E;--line:#DEE1F0;--blue:#4048E8;--lime:#CCF35A;--ok:#157F5B;--no:#B4443A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;padding-bottom:90px}
+main{max-width:480px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px}
+.logo{display:flex;gap:9px;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.5px}
+.tag{font-size:11px;background:var(--lime);padding:4px 9px;border-radius:99px;font-weight:700}
+h1{font-size:30px;line-height:1.1;letter-spacing:-1px;margin:6px 0 6px}
+.sub{color:var(--mut);font-size:15px;margin-bottom:16px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 2px 12px rgba(23,24,59,.05)}
+.lbl{font-weight:750;font-size:14px;margin-bottom:10px;display:block}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;padding:10px 4px;border-radius:9px;font:inherit;font-size:14px;font-weight:650;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.voto{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.voto span{flex:1;font-weight:650}
+.voto small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.voto button{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:19px;cursor:pointer;color:var(--ink)}
+.voto input{width:68px;height:42px;border-radius:11px;border:2px solid var(--line);text-align:center;font:inherit;font-size:19px;font-weight:800;color:var(--ink)}
+.voto input:focus,select:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.meter{background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.meter b{font-size:46px;letter-spacing:-2px;color:var(--lime);line-height:1}
+.meter .r{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.meter p{font-size:13px;opacity:.8;text-align:right}
+.bars{display:flex;gap:5px;margin-top:12px}.bars i{flex:1;height:7px;border-radius:9px;background:#ffffff26}.bars i.on{background:var(--lime)}
+.pref{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+select{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;padding:0 10px;color:var(--ink)}
+.link{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+.cta{width:100%;border:0;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:800;padding:17px;border-radius:16px;cursor:pointer}
+.note{font-size:12px;color:var(--mut);text-align:center;padding:12px 6px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px}
+nav button{flex:1;max-width:150px;border:0;background:none;font:inherit;font-weight:700;color:var(--mut);padding:10px;border-radius:12px;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink)}
+section{display:none}section.on{display:block}
+.big{font-size:27px;font-weight:800;letter-spacing:-.8px;line-height:1.15;margin:4px 0}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#E1F5EC;color:var(--ok)}
+.pill.no{background:#FBE9E7;color:var(--no)}.pill.q{background:var(--bg);color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card b{font-size:25px;display:block}
+.two small,.row small{color:var(--mut);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border:0}.row .v{text-align:right;font-weight:800;font-size:17px;white-space:nowrap}
+.row.me{background:#F4FDD9;margin:0 -10px;padding:12px 10px;border-radius:12px}
+.row .v small{display:block;font-weight:500}
+
+.tools{display:flex;gap:16px;flex-wrap:wrap}.err{color:var(--no);font-weight:700;text-align:center;padding:8px}
+.cta:disabled,.seg button:disabled{opacity:.45;cursor:not-allowed}
+details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:8px}summary{cursor:pointer;text-align:center}
+.voto input::placeholder{color:#b4b7cc}
+@media (prefers-reduced-motion:no-preference){section.on{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style></head><body><main>
+<header><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#17183B"/><path d="M7 8h16l-6 7.5V22l-4-2v-4.500z" fill="#CCF35A"/></svg>Filtrometro</div><span class="tag">2026/27</span></header>
+
+<section id="form" class="on">
+ <h1>Dove entreresti con i tuoi voti?</h1>
+ <p class="sub">30 secondi, anonimo. Più siamo, più la stima è utile.</p>
+ <div class="card"><span class="lbl">Corso</span><div class="seg" id="corso"><button data-v="med" class="on">Medicina</button><button data-v="odo">Odontoiatria</button><button data-v="vet">Veterinaria</button></div>
+  <span class="lbl" style="margin-top:14px">Partecipo come</span><div class="seg" id="cont"><button data-v="ue" class="on">UE o residente in Italia</button><button data-v="extra">Non UE all'estero</button></div></div>
+ <div class="card"><span class="lbl">I tuoi voti</span><div class="seg" id="tipo" style="margin-bottom:8px"><button data-v="0" class="on">Stimati</button><button data-v="1" id="uff">Ufficiali (dal 23/12)</button></div><div id="voti"></div>
+  <p class="note" style="padding:8px 0 0;text-align:left">Lascia vuoto un esame non sostenuto. La lode è 31.</p></div>
+ <div class="meter" aria-live="polite"><div class="r"><div><div style="font-size:13px;opacity:.8">Il tuo punteggio</div><b id="score">—</b></div><p id="sez"></p></div><div class="bars"><i></i><i></i><i></i></div></div>
+ <div class="card"><span class="lbl">Le tue sedi, in ordine di preferenza</span><div id="prefs"></div><button class="link" id="add">+ Aggiungi un'altra sede</button>
+  <p class="note" style="padding:4px 0 0;text-align:left">Più sedi metti, nell'ordine di Universitaly, più la stima è precisa.</p></div>
+ <p class="err" id="err" role="alert"></p>
+ <button class="cta" id="go">Entra in classifica</button>
+ <p class="note">Non è un sito ufficiale. Niente nome né email.</p>
+</section>
+
+<section id="res">
+ <div class="card" style="margin-top:6px"><span class="pill" id="vpill"></span><div class="big" id="where"></div><small style="color:var(--mut)" id="why"></small></div>
+ <div class="two" id="stats"><div class="card"><small>Il tuo punteggio</small><b id="s2">—</b></div><div class="card"><small>La tua posizione</small><b id="pos">—</b><small id="posn"></small></div></div>
+ <div class="card" id="mine"><span class="lbl">Salva il tuo link personale</span><p class="sub" style="margin:0 0 8px">Ti serve per aggiornare i voti il 23 dicembre. Non mandarlo ad altri: chi ce l'ha può modificare la tua risposta.</p>
+  <div class="tools"><button class="link" id="copy">Copia link personale</button><button class="link" id="edit">Modifica i voti</button><button class="link" id="del" style="color:var(--no)">Cancella la mia risposta</button></div></div>
+ <button class="cta" data-go="sedi">Guarda tutte le sedi</button>
+ <p style="text-align:center"><button class="link" id="share">Condividi Filtrometro</button></p>
+</section>
+
+<section id="sedi">
+ <h1>Cutoff di oggi</h1><p class="sub" id="meta">Caricamento…</p>
+ <div class="card"><div class="seg" id="corso2" style="margin-bottom:10px"><button data-v="med" class="on">Medicina</button><button data-v="odo">Odontoiatria</button><button data-v="vet">Veterinaria</button></div>
+  <select id="ord" aria-label="Ordina" style="width:100%"><option value="c">Ordina per cutoff e posti occupati</option><option value="n">Ordina per nome</option></select></div>
+ <div class="card" id="list"></div>
+ <p class="note">Calcolato solo su chi ha risposto. Il cutoff compare quando i posti di una sede sono tutti occupati: è il voto dell'ultimo entrato. Non è la graduatoria ufficiale.</p>
+</section>
+
+<details><summary>Come si calcola e privacy</summary>
+<p><b>Calcolo.</b> Ordiniamo le risposte per punteggio (300, 200 o 100 punti secondo gli esami superati, più i voti) e assegniamo ciascuno alla prima sede in lista con un posto libero. Una risposta occupa un posto: non stimiamo chi non ha risposto, quindi i cutoff veri saranno diversi, di norma più alti. Le parità non seguono i criteri ufficiali. I voti sono dichiarati da chi compila.</p>
+<p><b>Posti.</b> D.M. 1004/2026, solo atenei statali, esclusi i riservati alle Forze Armate.</p>
+<p><b>Privacy.</b> Salviamo voti, sedi, corso e tipo di candidatura, senza nome né email. Contro lo spam teniamo per 24 ore un'impronta cifrata dell'indirizzo IP, poi la cancelliamo alla prima occasione. Nel tuo browser resta un codice per modificare la risposta. Puoi cancellare tutto con "Cancella la mia risposta". I dati sono su Supabase.</p></details>
+</main>
+<nav><button class="on" data-go="form">Il mio voto</button><button data-go="res">Risultato</button><button data-go="sedi">Sedi</button></nav>
+<script>
+const URL_DB="https://yegsofygrjfahtuxeqjg.supabase.co", KEY="sb_publishable_hj7oKkm_yHqaT7dAnJUeVA_AKnRtQhD";
+const SEDI={"med":[["bari-bari","Bari",400,4],["bari-taranto","Bari · Taranto",88,0],["basilicata-potenza","Basilicata · Potenza",93,0],["bologna-bologna","Bologna",425,10],["bologna-forli","Bologna · Forlì",195,5],["bologna-ravenna","Bologna · Ravenna",195,5],["brescia-brescia","Brescia",337,10],["cagliari-cagliari","Cagliari",335,5],["calabria-rende","Calabria · Rende",199,6],["campania-vanvitelli-caserta","Campania Vanvitelli · Caserta",350,0],["campania-vanvitelli-castel-volturno","Campania Vanvitelli · Castel Volturno",130,0],["campania-vanvitelli-napoli","Campania Vanvitelli · Napoli",360,0],["catania-catania","Catania",560,0],["catanzaro-catanzaro","Catanzaro",501,43],["catanzaro-crotone","Catanzaro · Crotone",105,9],["chieti-pescara-chieti","Chieti-Pescara · Chieti",336,10],["napoli-federico-ii-benevento-indirizzo-t","Federico II · Benevento, indirizzo tecnologico (MediTec)",90,0],["napoli-federico-ii-napoli-medicina","Federico II · Napoli, Medicina",575,10],["napoli-federico-ii-napoli-indirizzo-tecn","Federico II · Napoli, indirizzo tecnologico (MediTec)",160,0],["ferrara-ferrara","Ferrara",660,2],["firenze-firenze","Firenze",618,20],["foggia-foggia","Foggia",275,5],["genova-genova","Genova",369,5],["insubria-varese","Insubria · Varese",242,5],["l-aquila-l-aquila","L'Aquila",217,3],["messina-messina-biotecnologico-medbiotec","Messina, Biotecnologico (MedBioTec)",97,0],["messina-messina-medicina","Messina, Medicina",565,20],["milano-statale-polo-centrale","Milano Statale · Polo Centrale",242,5],["milano-statale-polo-san-paolo","Milano Statale · Polo San Paolo",149,1],["milano-statale-polo-vialba","Milano Statale · Polo Vialba",225,1],["milano-bicocca-monza","Milano-Bicocca · Monza",200,0],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",262,14],["molise-campobasso","Molise · Campobasso",211,5],["napoli-parthenope-napoli","Napoli Parthenope · Napoli",150,0],["padova-padova","Padova",124,1],["padova-padova-med-2","Padova · Padova MED 2",124,1],["padova-padova-med-3","Padova · Padova MED 3",123,2],["padova-padova-med-4","Padova · Padova MED 4",123,2],["padova-treviso","Padova · Treviso",97,3],["palermo-caltanissetta-medit","Palermo · Caltanissetta MedIT",72,2],["palermo-caltanissetta-medicina","Palermo · Caltanissetta, Medicina",98,2],["palermo-palermo-medit","Palermo, MedIT",78,2],["palermo-palermo-medicina","Palermo, Medicina",568,0],["parma-parma","Parma",350,27],["pavia-pavia","Pavia",437,2],["perugia-perugia","Perugia",346,18],["perugia-terni","Perugia · Terni",132,4],["piemonte-orientale-alessandria","Piemonte Orientale · Alessandria",150,4],["piemonte-orientale-novara","Piemonte Orientale · Novara",158,13],["pisa-pisa","Pisa",361,4],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",402,0],["roma-la-sapienza-latina-e","Roma La Sapienza · Latina E",223,3],["roma-la-sapienza-rieti-g","Roma La Sapienza · Rieti G",114,5],["roma-la-sapienza-roma-riga-senza-lettera","Roma La Sapienza · Roma (canale senza lettera, 266 posti)",266,7],["roma-la-sapienza-roma-a","Roma La Sapienza · Roma A",277,16],["roma-la-sapienza-roma-b","Roma La Sapienza · Roma B",277,16],["roma-la-sapienza-roma-c","Roma La Sapienza · Roma C",277,16],["roma-la-sapienza-roma-d","Roma La Sapienza · Roma D",277,16],["roma-la-sapienza-roma-ht","Roma La Sapienza · Roma HT",121,7],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",573,7],["salento-lecce","Salento · Lecce",167,3],["salerno-baronissi","Salerno · Baronissi",220,0],["sassari-sassari","Sassari",241,5],["siena-siena","Siena",338,2],["torino-torino","Torino",573,2],["trento-trento","Trento",80,0],["trieste-trieste","Trieste",220,0],["udine-udine","Udine",185,2],["verona-verona","Verona",252,3],["verona-verona-indirizzo-tecnologico","Verona, indirizzo tecnologico",85,5]],"odo":[["bari-bari","Bari",30,2],["bologna-bologna","Bologna",36,3],["brescia-brescia","Brescia",22,0],["cagliari-cagliari","Cagliari",25,1],["campania-vanvitelli-napoli","Campania Vanvitelli · Napoli",55,0],["catania-catania","Catania",25,1],["catanzaro-catanzaro","Catanzaro",20,2],["chieti-pescara-chieti","Chieti-Pescara · Chieti",40,6],["napoli-federico-ii-napoli","Federico II · Napoli",60,0],["ferrara-ferrara","Ferrara",15,0],["firenze-firenze","Firenze",33,2],["foggia-foggia","Foggia",50,0],["genova-genova","Genova",32,3],["insubria-varese","Insubria · Varese",20,1],["l-aquila-l-aquila","L'Aquila",26,4],["messina-messina","Messina",50,0],["milano-statale-milano","Milano Statale · Milano",60,0],["milano-bicocca-monza","Milano-Bicocca · Monza",30,1],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",20,0],["padova-padova","Padova",25,2],["palermo-palermo","Palermo",19,1],["parma-parma","Parma",28,2],["pavia-pavia","Pavia",20,1],["perugia-perugia","Perugia",25,5],["pisa-pisa","Pisa",28,2],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",30,0],["roma-la-sapienza-roma","Roma La Sapienza · Roma",60,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",65,2],["salerno-baronissi","Salerno · Baronissi",30,0],["sassari-sassari","Sassari",26,2],["torino-torino","Torino",40,4],["trieste-trieste","Trieste",35,0],["verona-verona","Verona",25,0]],"vet":[["bari-bari","Bari",60,5],["bologna-ozzano-dell-emilia","Bologna · Ozzano dell'Emilia",110,10],["camerino-matelica","Camerino · Matelica",57,3],["napoli-federico-ii-napoli","Federico II · Napoli",76,5],["messina-messina","Messina",95,5],["milano-statale-lodi","Milano Statale · Lodi",100,5],["padova-legnaro","Padova · Legnaro",96,4],["palermo-palermo","Palermo",47,3],["parma-parma","Parma",75,3],["perugia-perugia","Perugia",84,2],["pisa-pisa","Pisa",75,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",80,0],["sassari-sassari","Sassari",56,4],["teramo-teramo","Teramo",70,10],["torino-grugliasco","Torino · Grugliasco",120,4]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=x=>String(Math.round(x*10)/10).replace('.',','), int=x=>Math.round(x).toLocaleString('it-IT');
+const stato={corso:'med',cont:'ue',uff:false,voti:{bio:null,chi:null,fis:null},salvata:null,vista:'med'};
+const mem={get(){try{return localStorage.getItem('fm_t')}catch(e){return null}},set(v){try{localStorage.setItem('fm_t',v)}catch(e){}},del(){try{localStorage.removeItem('fm_t')}catch(e){}}};
+const dalLink=(location.hash.match(/^#t=([a-f0-9]{48})$/)||[])[1];
+let token=dalLink||mem.get();
+if(!token){token=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+mem.set(token); if(dalLink) history.replaceState(null,'',location.pathname);
+
+async function rpc(fn,body){
+  const r=await fetch(URL_DB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t=await r.text(); if(!r.ok){let m=t;try{m=JSON.parse(t).message}catch(e){}throw new Error(m||r.status)}
+  return t?JSON.parse(t):null;
+}
+function punteggio(v){const ok=v.filter(x=>x!==null&&x>=18);return ok.length?Math.round((ok.length*100+ok.reduce((a,b)=>a+b,0))*10)/10:0}
+
+/* ---------- calcolo ---------- */
+// come la graduatoria vera: in ordine di punteggio, ognuno nella prima sede della lista con un posto libero
+function calcola(corso,cont,righe){
+  const info={}; for(const s of SEDI[corso]){const posti=cont==='ue'?s[2]:s[3]; if(posti>0) info[s[0]]={id:s[0],nome:s[1],posti,occupati:0,prime:0,ultimo:null}}
+  const persone=righe.map(r=>({s:punteggio([r[0],r[1],r[2]].map(x=>x===null?null:+x)),prefs:r[4],sede:null})).filter(p=>p.s>0).sort((a,b)=>b.s-a.s);
+  for(const p of persone){
+    if(info[p.prefs[0]]) info[p.prefs[0]].prime++;
+    for(const id of p.prefs){const x=info[id]; if(x&&x.occupati<x.posti){x.occupati++;x.ultimo=p.s;p.sede=id;break}}
+  }
+  return {info,persone,n:righe.length,uff:righe.filter(r=>r[3]).length};
+}
+const cache={};
+async function dati(corso,cont,fresco){
+  const k=corso+cont, c=cache[k];
+  if(c&&!fresco&&Date.now()-c.t<60000) return c.d;
+  const righe=await rpc('classifica',{p_corso:corso,p_contingente:cont});
+  const d=calcola(corso,cont,righe); cache[k]={t:Date.now(),d}; return d;
+}
+
+/* ---------- form ---------- */
+const MATERIE={bio:'Biologia',chi:'Chimica',fis:'Fisica'};
+$('#voti').innerHTML=Object.entries(MATERIE).map(([k,n])=>`<div class="voto"><span>${n}<small></small></span><button data-k="${k}" data-d="-1" aria-label="meno ${n}">−</button><input inputmode="decimal" placeholder="—" data-k="${k}" aria-label="voto ${n}"><button data-k="${k}" data-d="1" aria-label="più ${n}">+</button></div>`).join('');
+const limita=x=>Math.round(Math.min(31,Math.max(0,x))*10)/10;
+function aggiorna(){
+  const v=Object.values(stato.voti),n=v.filter(x=>x!==null&&x>=18).length,s=punteggio(v);
+  $('#score').textContent=s?fmt(s):'—';
+  $('#sez').innerHTML=`<strong>${n} esami su 3 superati</strong><br>${n?n*100+' punti + i voti':'serve almeno un 18'}`;
+  $$('.bars i').forEach((b,i)=>b.classList.toggle('on',i<n));
+  for(const k in MATERIE){const x=stato.voti[k];$(`input[data-k="${k}"]`).closest('.voto').querySelector('small').textContent=x===null?'non sostenuto':x>=18?'superato':'sotto il 18'}
+}
+function mostraVoti(){for(const k in MATERIE)$(`input[data-k="${k}"]`).value=stato.voti[k]===null?'':fmt(stato.voti[k]);aggiorna()}
+$('#voti').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,x=stato.voti[k];stato.voti[k]=x===null?18:limita(x+ +b.dataset.d);mostraVoti()});
+$('#voti').addEventListener('input',e=>{const x=parseFloat(e.target.value.replace(',','.'));stato.voti[e.target.dataset.k]=isNaN(x)?null:limita(x);aggiorna()});
+$('#voti').addEventListener('change',mostraVoti);
+const opzioni=()=>SEDI[stato.corso].filter(s=>(stato.cont==='ue'?s[2]:s[3])>0);
+function addPref(v){
+  if($$('.pref').length>=opzioni().length)return;
+  const n=$$('.pref').length+1,d=document.createElement('div');d.className='pref';
+  d.innerHTML=`<span class="num">${n}</span><select aria-label="Sede ${n}"><option value="">Scegli una sede</option>${opzioni().map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('')}</select>`;
+  d.querySelector('select').value=v||'';$('#prefs').append(d);
+}
+function mostraPrefs(lista){$('#prefs').innerHTML='';(lista&&lista.length?lista:['','','']).forEach(addPref)}
+const prefsScelte=()=>[...new Set($$('.pref select').map(s=>s.value).filter(Boolean))];
+$('#add').onclick=()=>addPref('');
+function segna(id,v){$$('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+for(const [id,k] of [['corso','corso'],['cont','cont']]) $('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b||stato[k]===b.dataset.v)return;stato[k]=b.dataset.v;segna(id,b.dataset.v);mostraPrefs()};
+$('#tipo').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;stato.uff=b.dataset.v==='1';segna('tipo',b.dataset.v)};
+$('#uff').disabled=Date.now()<Date.parse('2026-12-23T00:00:00+01:00');
+
+$('#go').onclick=async()=>{
+  const prefs=prefsScelte(),v=stato.voti,err=$('#err');err.textContent='';
+  if(Object.values(v).every(x=>x===null)){err.textContent='Inserisci almeno un voto.';return}
+  if(!prefs.length){err.textContent='Scegli almeno la tua prima sede.';return}
+  $('#go').disabled=true;$('#go').textContent='Invio…';
+  try{
+    await rpc('salva',{p_token:token,p_corso:stato.corso,p_contingente:stato.cont,p_bio:v.bio,p_chi:v.chi,p_fis:v.fis,p_ufficiale:stato.uff,p_prefs:prefs});
+    stato.salvata={corso:stato.corso,cont:stato.cont,s:punteggio(Object.values(v)),prefs};stato.vista=stato.corso;
+    for(const k in cache)delete cache[k];
+    $('#go').textContent='Aggiorna la mia risposta';await vai('res');
+  }catch(e){err.textContent='Non sono riuscito a salvare: '+e.message;$('#go').textContent=stato.salvata?'Aggiorna la mia risposta':'Entra in classifica'}
+  $('#go').disabled=false;
+};
+
+/* ---------- risultato ---------- */
+async function risultato(){
+  const m=stato.salvata,pill=(t,c)=>{$('#vpill').textContent=t;$('#vpill').className='pill '+c};
+  $('#mine').style.display=$('#stats').style.display=m?'':'none';
+  if(!m){pill('Ancora niente','q');$('#where').textContent='Inserisci i tuoi voti';$('#why').textContent='Poi qui vedi dove entreresti.';return}
+  $('#s2').textContent=m.s?fmt(m.s):'—';$('#pos').textContent='—';$('#posn').textContent='';
+  const d=await dati(m.corso,m.cont);
+  if(!m.s){pill('Fuori graduatoria','no');$('#where').textContent='Serve almeno un 18';$('#why').textContent='La tua risposta è salvata: aggiornala dopo il secondo appello.';return}
+  $('#pos').textContent=int(d.persone.filter(p=>p.s>m.s).length+1);$('#posn').textContent='su '+int(d.persone.length)+' risposte in graduatoria';
+  const io=d.persone.find(p=>p.s===m.s&&p.prefs.join()===m.prefs.join()), x=io&&d.info[io.sede];
+  if(x){pill('Oggi entreresti','');$('#where').textContent=x.nome;$('#why').textContent=`La tua ${m.prefs.indexOf(x.id)+1}ª scelta, tra chi ha risposto finora (${int(d.n)} persone). Con più risposte può cambiare.`;return}
+  pill('Oggi saresti fuori','no');$('#where').textContent='Nessuna delle tue sedi';$('#why').textContent='Sono già piene con punteggi più alti. Prova ad aggiungerne altre con "Modifica i voti".';
+}
+
+/* ---------- sedi ---------- */
+async function elenco(){
+  const c=stato.vista,cont=stato.salvata?.corso===c?stato.salvata.cont:stato.cont;segna('corso2',c);
+  const d=await dati(c,cont),mia=stato.salvata?.corso===c?stato.salvata.prefs[0]:null;
+  $('#meta').textContent=`${int(d.n)} rispost${d.n===1?'a':'e'} (${int(d.uff)} con voti ufficiali) · ${cont==='ue'?'UE e residenti':'non UE all\'estero'}`;
+  const pieno=x=>x.occupati>=x.posti, righe=Object.values(d.info);
+  righe.sort($('#ord').value==='n'?(a,b)=>a.nome.localeCompare(b.nome,'it'):(a,b)=>pieno(b)-pieno(a)||(pieno(a)?b.ultimo-a.ultimo:b.occupati/b.posti-a.occupati/a.posti)||a.nome.localeCompare(b.nome,'it'));
+  $('#list').innerHTML=righe.map(x=>{
+    const v=pieno(x)?fmt(x.ultimo)+'<small>cutoff</small>':'<span class="pill">posti liberi</span><small>'+(x.ultimo===null?'nessuno per ora':'ultimo entrato '+fmt(x.ultimo))+'</small>';
+    return `<div class="row ${x.id===mia?'me':''}"><div><strong>${x.nome}</strong>${x.id===mia?' <span class="pill">tua 1ª</span>':''}<br><small>${x.occupati} di ${x.posti} posti occupati · ${x.prime} ${x.prime===1?'la mette prima':'la mettono prima'}</small></div><div class="v">${v}</div></div>`}).join('');
+}
+$('#ord').onchange=()=>elenco().catch(guasto);
+$('#corso2').onclick=e=>{const b=e.target.closest('button');if(!b)return;stato.vista=b.dataset.v;elenco().catch(guasto)};
+
+/* ---------- navigazione ---------- */
+function guasto(){$('#meta').textContent='Non riesco a leggere i dati. Controlla la connessione e riprova.';$('#why').textContent='Non riesco a leggere i dati. Riprova tra poco.'}
+async function vai(id){
+  $$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));scrollTo(0,0);
+  try{if(id==='res')await risultato();if(id==='sedi')await elenco()}catch(e){console.error(e);guasto()}
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>vai(b.dataset.go));$('#edit').onclick=()=>vai('form');
+async function copia(testo,btn){try{await navigator.clipboard.writeText(testo);btn.textContent='Copiato ✓'}catch(e){prompt('Copia questo link',testo)}}
+$('#copy').onclick=e=>copia(location.origin+location.pathname+'#t='+token,e.target);
+$('#share').onclick=async e=>{const url=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'Filtrometro',text:'Metti i voti del semestre filtro e guarda i cutoff stimati',url})}catch(_){}}else copia(url,e.target)};
+$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}stato.salvata=null;for(const k in cache)delete cache[k];$('#go').textContent='Entra in classifica';vai('form')};
+
+mostraPrefs();mostraVoti();
+(async()=>{try{
+  const r=await rpc('mia',{p_token:token});if(!r)return;
+  stato.corso=stato.vista=r.corso;stato.cont=r.contingente;stato.uff=r.ufficiale;
+  stato.voti={bio:r.bio===null?null:+r.bio,chi:r.chi===null?null:+r.chi,fis:r.fis===null?null:+r.fis};
+  segna('corso',r.corso);segna('cont',r.contingente);segna('tipo',r.ufficiale?'1':'0');mostraPrefs(r.prefs);mostraVoti();
+  stato.salvata={corso:r.corso,cont:r.contingente,s:punteggio(Object.values(stato.voti)),prefs:r.prefs};
+  $('#go').textContent='Aggiorna la mia risposta';vai('res');
+}catch(e){$('#err').textContent='Il database non risponde: riprova tra poco.'}})();
+</script></body></html>
