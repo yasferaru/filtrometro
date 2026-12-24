@@ -126,21 +126,28 @@ function punteggio(v){const ok=v.filter(x=>x!==null&&x>=18);return ok.length?Mat
 
 /* ---------- calcolo ---------- */
 // come la graduatoria vera: in ordine di punteggio, ognuno nella prima sede della lista con un posto libero
-function calcola(corso,cont,righe){
+function calcola(corso,cont,dati_){
+  const ids=dati_.ids,righe=dati_.r;
   const info={}; for(const s of SEDI[corso]){const posti=cont==='ue'?s[2]:s[3]; if(posti>0) info[s[0]]={id:s[0],nome:s[1],posti,occupati:0,prime:0,ultimo:null,entrati:[],fuori:[]}}
-  const persone=righe.map(r=>({s:punteggio([r[0],r[1],r[2]].map(x=>x===null?null:+x)),prefs:r[4],sede:null})).filter(p=>p.s>0).sort((a,b)=>b.s-a.s);
+  const persone=righe.map(r=>({s:r[0],prefs:r[2].map(i=>ids[i]),sede:null})).filter(p=>p.s>0).sort((a,b)=>b.s-a.s);
   for(const p of persone){
     if(info[p.prefs[0]]) info[p.prefs[0]].prime++;
     for(const id of p.prefs){const x=info[id]; if(!x)continue; if(x.occupati<x.posti){x.occupati++;x.ultimo=p.s;x.entrati.push(p.s);p.sede=id;break} x.fuori.push(p.s)}
   }
-  return {info,persone,n:righe.length,uff:righe.filter(r=>r[3]).length};
+  return {info,persone,n:righe.length,uff:righe.filter(r=>r[1]).length};
 }
 const cache={};
+// La CDN tiene la classifica per 60 s: dopo che l'utente ha salvato o cancellato, per 65 s
+// (anche se ricarica la pagina) chiediamo i dati con fresh=1, che salta la cache condivisa.
+const FINESTRA=65000;
+const modificato=()=>{try{localStorage.setItem('fm_m',String(Date.now()))}catch(e){}stato.mod=Date.now();for(const k in cache)delete cache[k]};
+const eFresco=()=>{let t=stato.mod||0;try{t=Math.max(t,+localStorage.getItem('fm_m')||0)}catch(e){}return Date.now()-t<FINESTRA};
 async function dati(corso,cont,fresco){
   const k=corso+cont, c=cache[k];
   if(c&&!fresco&&Date.now()-c.t<60000) return c.d;
-  const righe=await rpc('classifica',{p_corso:corso,p_contingente:cont});
-  const d=calcola(corso,cont,righe); cache[k]={t:Date.now(),d}; return d;
+  const r=await fetch(`/api/classifica?corso=${corso}&cont=${cont}${fresco||eFresco()?'&fresh=1':''}`);
+  if(!r.ok) throw new Error('classifica '+r.status);
+  const d=calcola(corso,cont,await r.json()); cache[k]={t:Date.now(),d}; return d;
 }
 
 /* ---------- form ---------- */
@@ -181,7 +188,7 @@ $('#go').onclick=async()=>{
   try{
     await rpc('salva',{p_token:token,p_corso:stato.corso,p_contingente:stato.cont,p_bio:v.bio,p_chi:v.chi,p_fis:v.fis,p_ufficiale:stato.uff,p_prefs:prefs});
     stato.salvata={corso:stato.corso,cont:stato.cont,s:punteggio(Object.values(v)),prefs};stato.vista=stato.corso;
-    for(const k in cache)delete cache[k];
+    modificato();
     $('#go').textContent='Aggiorna la mia risposta';await vai('res');
   }catch(e){err.textContent='Non sono riuscito a salvare: '+e.message;$('#go').textContent=stato.salvata?'Aggiorna la mia risposta':'Entra in classifica'}
   $('#go').disabled=false;
@@ -258,7 +265,7 @@ $$('[data-go]').forEach(b=>b.onclick=()=>vai(b.dataset.go));$('#edit').onclick=(
 async function copia(testo,btn){try{await navigator.clipboard.writeText(testo);btn.textContent='Copiato ✓'}catch(e){prompt('Copia questo link',testo)}}
 $('#copy').onclick=e=>copia(location.origin+location.pathname+'#t='+token,e.target);
 $('#share').onclick=async e=>{const url=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'Filtrometro',text:'Metti i voti del semestre filtro e guarda i cutoff stimati',url})}catch(_){}}else copia(url,e.target)};
-$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}stato.salvata=null;for(const k in cache)delete cache[k];$('#go').textContent='Entra in classifica';vai('form')};
+$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}stato.salvata=null;modificato();$('#go').textContent='Entra in classifica';vai('form')};
 
 mostraPrefs();mostraVoti();
 (async()=>{try{
