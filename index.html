@@ -63,12 +63,19 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
 .voti-sede .linea span:first-child{color:var(--no)}
 .voti-sede .libero{justify-content:center;color:var(--ok);font-weight:700;border-bottom:0}.voti-sede .libero span:first-child{color:var(--ok)}
 .voti-sede .fuori{opacity:.6}
+#rec{padding:14px 16px;font-size:14px;color:var(--ink)}#rec summary{text-align:center;font-weight:700;color:var(--blue);padding:0}#rec p{color:var(--mut);font-size:13px}
+#rec input,.codice{width:100%;border-radius:11px;border:2px solid var(--line);font:inherit;font-family:ui-monospace,Menlo,monospace}#rec input{height:44px;padding:0 10px;margin:8px 0 4px;font-size:14px}
+.codice{display:block;background:var(--bg);padding:12px;margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.5px;text-align:center;word-break:break-all;user-select:all}
 </style></head><body><main>
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#17183B"/><path d="M7 8h16l-6 7.5V22l-4-2v-4.500z" fill="#CCF35A"/></svg>Filtrometro</div><span class="tag">2026/27</span></header>
 
 <section id="form" class="on">
  <h1>Dove entreresti con i tuoi voti?</h1>
  <p class="sub">30 secondi, anonimo. Più siamo, più la stima è utile.</p>
+ <details class="card" id="rec"><summary>Hai già risposto? Recupera la mia risposta</summary>
+  <p>Incolla il codice personale (o il link personale) che ti abbiamo mostrato dopo il salvataggio. Funziona su qualsiasi dispositivo.</p>
+  <input id="reccode" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Codice personale" placeholder="xxxx-xxxx-xxxx-…">
+  <p class="err" id="recerr" role="alert" style="padding:2px 0"></p><button class="link" id="recgo">Recupera</button></details>
  <div class="card"><span class="lbl">Corso</span><div class="seg" id="corso"><button data-v="med" class="on">Medicina</button><button data-v="odo">Odontoiatria</button><button data-v="vet">Veterinaria</button></div>
   <span class="lbl" style="margin-top:14px">Partecipo come</span><div class="seg" id="cont"><button data-v="ue" class="on">UE o residente in Italia</button><button data-v="extra">Non UE all'estero</button></div></div>
  <div class="card"><span class="lbl">I tuoi voti</span><div class="seg" id="tipo" style="margin-bottom:8px"><button data-v="0" class="on">Stimati</button><button data-v="1" id="uff">Ufficiali (dal 23/12)</button></div><div id="voti"></div>
@@ -85,8 +92,8 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
  <div class="card" style="margin-top:6px"><span class="pill" id="vpill"></span><div class="big" id="where"></div><small style="color:var(--mut)" id="why"></small></div>
  <div class="card" id="scelte"></div>
  <div class="two" id="stats"><div class="card"><small>Il tuo punteggio</small><b id="s2">—</b></div><div class="card"><small>La tua posizione</small><b id="pos">—</b><small id="posn"></small></div></div>
- <div class="card" id="mine"><span class="lbl">Salva il tuo link personale</span><p class="sub" style="margin:0 0 8px">Ti serve per aggiornare i voti il 23 dicembre. Non mandarlo ad altri: chi ce l'ha può modificare la tua risposta.</p>
-  <div class="tools"><button class="link" id="copy">Copia link personale</button><button class="link" id="edit">Modifica i voti</button><button class="link" id="del" style="color:var(--no)">Cancella la mia risposta</button></div></div>
+ <div class="card" id="mine"><span class="lbl">Il tuo codice personale</span><code class="codice" id="codice"></code><p class="sub" style="margin:0 0 8px"><b>Salvalo ora</b> (uno screenshot o una nota vanno bene). Con questo codice, o col link, recuperi e aggiorni la risposta da qualsiasi dispositivo, anche se perdi il browser. Non abbiamo nome né email: senza codice non si può recuperare. Non condividerlo: chi ce l'ha può modificare o cancellare la tua risposta.</p>
+  <div class="tools"><button class="link" id="copycode">Copia codice</button><button class="link" id="copy">Copia link personale</button><button class="link" id="edit">Modifica i voti</button><button class="link" id="del" style="color:var(--no)">Cancella la mia risposta</button></div></div>
  <button class="cta" data-go="sedi">Guarda tutte le sedi</button>
  <p style="text-align:center"><button class="link" id="share">Condividi Filtrometro</button></p>
 </section>
@@ -102,7 +109,7 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
 <details><summary>Come si calcola e privacy</summary>
 <p><b>Calcolo.</b> Ordiniamo le risposte per punteggio (300, 200 o 100 punti secondo gli esami superati, più i voti) e assegniamo ciascuno alla prima sede in lista con un posto libero. Una risposta occupa un posto: non stimiamo chi non ha risposto, quindi i cutoff veri saranno diversi, di norma più alti. Le parità non seguono i criteri ufficiali. I voti sono dichiarati da chi compila.</p>
 <p><b>Posti.</b> D.M. 1004/2026, solo atenei statali, esclusi i riservati alle Forze Armate.</p>
-<p><b>Privacy.</b> Salviamo voti, sedi, corso e tipo di candidatura, senza nome né email. Contro lo spam teniamo per 24 ore un'impronta cifrata dell'indirizzo IP, poi la cancelliamo alla prima occasione. Nel tuo browser resta un codice per modificare la risposta. Puoi cancellare tutto con "Cancella la mia risposta". I dati sono su Supabase.</p></details>
+<p><b>Privacy.</b> Salviamo voti, sedi, corso e tipo di candidatura, senza nome né email. Contro lo spam teniamo per 24 ore un'impronta cifrata dell'indirizzo IP, poi la cancelliamo alla prima occasione. Il codice personale per modificare la risposta è salvato nel tuo browser e in un cookie tecnico di un anno, impostato dal nostro server, usato solo per riconoscerti (nessun tracciamento né pubblicità). Sul database teniamo solo un'impronta del codice, non il codice. Senza nome né email, il codice è l'unico modo per recuperare la risposta da un altro dispositivo: chi lo ha può modificarla o cancellarla, e nessuno può rivendicare una risposta indicando voti o sedi, che sono visibili a tutti. Puoi cancellare tutto con "Cancella la mia risposta". I dati sono su Supabase.</p></details>
 </main>
 <nav><button class="on" data-go="form">Il mio voto</button><button data-go="res">Risultato</button><button data-go="sedi">Sedi</button></nav>
 <script>
@@ -113,9 +120,16 @@ const fmt=x=>String(Math.round(x*10)/10).replace('.',','), int=x=>Math.round(x).
 const stato={corso:'med',cont:'ue',uff:false,voti:{bio:null,chi:null,fis:null},salvata:null,vista:'med'};
 const mem={get(){try{return localStorage.getItem('fm_t')}catch(e){return null}},set(v){try{localStorage.setItem('fm_t',v)}catch(e){}},del(){try{localStorage.removeItem('fm_t')}catch(e){}}};
 const dalLink=(location.hash.match(/^#t=([a-f0-9]{48})$/)||[])[1];
-let token=dalLink||mem.get();
-if(!token){token=[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('')}
-mem.set(token); if(dalLink) history.replaceState(null,'',location.pathname);
+let token=mem.get();  // può essere null: il cookie del server o assicuraToken() lo completano
+if(dalLink) history.replaceState(null,'',location.pathname);
+const nuovoToken=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const cookieToken=async()=>{const r=await fetch('/api/sessione',{cache:'no-store'});if(!r.ok)throw new Error('sessione '+r.status);return (await r.json()).token||null};
+// prima di salvare: mai un token nuovo se il browser ha già un cookie (o un codice) con una risposta
+async function assicuraToken(){if(!token){token=await cookieToken()||nuovoToken();mem.set(token)}return token}
+const fissaCookie=()=>fetch('/api/sessione',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})}).catch(()=>{});
+const fmtCodice=t=>t.match(/.{1,4}/g).join('-');
+// il codice può arrivare scritto a mano, con trattini/spazi, o come link intero
+const leggiCodice=x=>{x=String(x).trim().toLowerCase();const l=x.match(/#t=([a-f0-9]{48})/);if(l)return l[1];const h=x.replace(/[\s-]/g,'');return /^[a-f0-9]{48}$/.test(h)?h:null};
 
 async function rpc(fn,body){
   const r=await fetch(URL_DB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -186,9 +200,10 @@ $('#go').onclick=async()=>{
   if(!prefs.length){err.textContent='Scegli almeno la tua prima sede.';return}
   $('#go').disabled=true;$('#go').textContent='Invio…';
   try{
+    await assicuraToken();
     await rpc('salva',{p_token:token,p_corso:stato.corso,p_contingente:stato.cont,p_bio:v.bio,p_chi:v.chi,p_fis:v.fis,p_ufficiale:stato.uff,p_prefs:prefs});
     stato.salvata={corso:stato.corso,cont:stato.cont,s:punteggio(Object.values(v)),prefs};stato.vista=stato.corso;
-    modificato();
+    mem.set(token);fissaCookie();modificato();
     $('#go').textContent='Aggiorna la mia risposta';await vai('res');
   }catch(e){err.textContent='Non sono riuscito a salvare: '+e.message;$('#go').textContent=stato.salvata?'Aggiorna la mia risposta':'Entra in classifica'}
   $('#go').disabled=false;
@@ -199,6 +214,7 @@ async function risultato(){
   const m=stato.salvata,pill=(t,c)=>{$('#vpill').textContent=t;$('#vpill').className='pill '+c};
   $('#mine').style.display=$('#stats').style.display=m?'':'none';$('#scelte').style.display='none';
   if(!m){pill('Ancora niente','q');$('#where').textContent='Inserisci i tuoi voti';$('#why').textContent='Poi qui vedi dove entreresti.';return}
+  $('#codice').textContent=token?fmtCodice(token):'';
   $('#s2').textContent=m.s?fmt(m.s):'—';$('#pos').textContent='—';$('#posn').textContent='';
   const d=await dati(m.corso,m.cont);
   if(!m.s){pill('Fuori graduatoria','no');$('#where').textContent='Serve almeno un 18';$('#why').textContent='La tua risposta è salvata: aggiornala dopo il secondo appello.';return}
@@ -264,16 +280,37 @@ async function vai(id){
 $$('[data-go]').forEach(b=>b.onclick=()=>vai(b.dataset.go));$('#edit').onclick=()=>vai('form');
 async function copia(testo,btn){try{await navigator.clipboard.writeText(testo);btn.textContent='Copiato ✓'}catch(e){prompt('Copia questo link',testo)}}
 $('#copy').onclick=e=>copia(location.origin+location.pathname+'#t='+token,e.target);
+$('#copycode').onclick=e=>copia(fmtCodice(token),e.target);
 $('#share').onclick=async e=>{const url=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'Filtrometro',text:'Metti i voti del semestre filtro e guarda i cutoff stimati',url})}catch(_){}}else copia(url,e.target)};
-$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}stato.salvata=null;modificato();$('#go').textContent='Entra in classifica';vai('form')};
+$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}await fetch('/api/sessione',{method:'DELETE'}).catch(()=>{});mem.del();token=null;stato.salvata=null;modificato();$('#go').textContent='Entra in classifica';vai('form')};
 
 mostraPrefs();mostraVoti();
-(async()=>{try{
-  const r=await rpc('mia',{p_token:token});if(!r)return;
+function applica(r){
   stato.corso=stato.vista=r.corso;stato.cont=r.contingente;stato.uff=r.ufficiale;
   stato.voti={bio:r.bio===null?null:+r.bio,chi:r.chi===null?null:+r.chi,fis:r.fis===null?null:+r.fis};
   segna('corso',r.corso);segna('cont',r.contingente);segna('tipo',r.ufficiale?'1':'0');mostraPrefs(r.prefs);mostraVoti();
   stato.salvata={corso:r.corso,cont:r.contingente,s:punteggio(Object.values(stato.voti)),prefs:r.prefs};
   $('#go').textContent='Aggiorna la mia risposta';vai('res');
+}
+// Prova un codice: se esiste una risposta la carica e passa a quel codice (browser + cookie). Non crea mai righe.
+async function recupera(t){
+  const r=await rpc('mia',{p_token:t});if(!r)return false;
+  token=t;mem.set(t);fissaCookie();applica(r);return true;
+}
+$('#recgo').onclick=async()=>{
+  const e=$('#recerr'),t=leggiCodice($('#reccode').value);e.textContent='';
+  if(!t){e.textContent='Il codice non è completo: sono 48 caratteri (0-9, a-f).';return}
+  $('#recgo').disabled=true;
+  try{if(await recupera(t))$('#reccode').value='';else e.textContent='Nessuna risposta con questo codice. Controlla di averlo copiato tutto.'}
+  catch(x){e.textContent='Il database non risponde: riprova tra poco.'}
+  $('#recgo').disabled=false;
+};
+(async()=>{try{
+  // 1) link personale, 2) codice nel browser, 3) cookie del server
+  const l=[dalLink,mem.get()].filter((x,i,a)=>x&&a.indexOf(x)===i);
+  for(const t of l) if(await recupera(t)) return;
+  if(dalLink)$('#err').textContent='Il link personale non è valido.';
+  const c=await cookieToken().catch(()=>null);
+  if(c&&!l.includes(c)) await recupera(c);
 }catch(e){$('#err').textContent='Il database non risponde: riprova tra poco.'}})();
 </script></body></html>
