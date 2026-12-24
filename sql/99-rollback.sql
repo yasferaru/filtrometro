@@ -19,7 +19,7 @@ do $$ begin
 end $$;
 
 -- NB: la funzione cancella() NON viene riportata alla versione originale, volutamente: continua a togliere la persona anche
--- dalle copie di backup (risposte_backup_20261224, risposte_prefs_prima_sedi), che il rollback lascia al loro posto.
+-- dalle copie di backup (risposte_backup_20261224, risposte_prefs_prima_sedi, risposte_prefs_prima_sedi3), che il rollback lascia al loro posto.
 -- Questo script non reinserisce mai righe dai backup (aggiorna solo righe esistenti), quindi chi ha cancellato non torna.
 
 -- 3) funzioni originali (quelle in uso prima della migrazione)

@@ -67,7 +67,9 @@ details{font-size:12px;color:var(--mut);padding:0 6px 20px}details p{margin-top:
 #rec input,.codice{width:100%;border-radius:11px;border:2px solid var(--line);font:inherit;font-family:ui-monospace,Menlo,monospace}#rec input{height:44px;padding:0 10px;margin:8px 0 4px;font-size:14px}
 .codice{display:block;background:var(--bg);padding:12px;margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.5px;text-align:center;word-break:break-all;user-select:all}
 body.solo nav,body.solo #rec,body.solo #form{display:none}body.solo main{padding-bottom:30px}.lock{font-size:12px;color:var(--no);font-weight:700;margin:4px 0 0}
-#nasc,#nascin{height:44px;border-radius:11px;border:2px solid var(--line);font:inherit;padding:0 10px;color:var(--ink);background:#fff}
+.dn{display:flex;flex-wrap:wrap;gap:8px}.dn select{min-width:0;font-size:16px;padding:0 4px}.dn .nd{flex:0 0 90px}.dn .nm{flex:1 1 0}.dn .ny{flex:0 0 84px}
+@media (max-width:350px){.dn .nm{flex:1 1 calc(100% - 98px)}.dn .ny{flex:1 1 100%}}
+.nsalvata{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--ok)}.nsalvata .link{color:var(--blue)}.nbtn{display:flex;gap:16px;align-items:center;margin-top:6px}
 </style></head><body><main>
 <header><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#17183B"/><path d="M7 8h16l-6 7.5V22l-4-2v-4.500z" fill="#CCF35A"/></svg>Filtrometro</div><span class="tag">2026/27</span></header>
 
@@ -87,7 +89,7 @@ body.solo nav,body.solo #rec,body.solo #form{display:none}body.solo main{padding
  <div class="meter" aria-live="polite"><div class="r"><div><div style="font-size:13px;opacity:.8">Il tuo punteggio</div><b id="score">—</b></div><p id="sez"></p></div><div class="bars"><i></i><i></i><i></i></div></div>
  <div class="card"><span class="lbl">Le tue sedi, in ordine di preferenza</span><div id="prefs"></div><button class="link" id="add">+ Aggiungi un'altra sede</button>
   <p class="note" style="padding:4px 0 0;text-align:left">Più sedi metti, nell'ordine di Universitaly, più la stima è precisa.</p></div>
- <div class="card" id="nascbox"><span class="lbl">Data di nascita (facoltativa)</span><input type="date" id="nasc" min="1940-01-01" max="2010-12-31" aria-label="Data di nascita">
+ <div class="card" id="nascbox"><span class="lbl">Data di nascita (facoltativa)</span><div class="nasc" data-modo="form"></div>
   <p class="note" style="padding:6px 0 0;text-align:left" id="nascnota">A parità di punteggio il D.M. 941/2026 (art. 10, c. 3) preferisce chi è più giovane, poi chi ha la media più alta. Non raccogliamo la priorità per invalidità (almeno 66%) o legge 104: se ne hai diritto, la tua posizione reale può essere migliore. La data non viene mai mostrata né inviata al browser.</p></div>
  <p class="err" id="err" role="alert"></p>
  <button class="cta" id="go">Entra in classifica</button>
@@ -98,8 +100,8 @@ body.solo nav,body.solo #rec,body.solo #form{display:none}body.solo main{padding
  <div class="card" style="margin-top:6px"><span class="pill" id="vpill"></span><div class="big" id="where"></div><small style="color:var(--mut)" id="why"></small></div>
  <div class="card" id="scelte"></div>
  <div class="two" id="stats"><div class="card"><small>Il tuo punteggio</small><b id="s2">—</b></div><div class="card"><small>La tua posizione</small><b id="pos">—</b><small id="posn"></small></div></div>
- <div class="card" id="nascprompt" style="display:none"><span class="lbl">Aggiungi la data di nascita</span><p class="sub" style="margin:0 0 8px">A parità di punteggio conta chi è più giovane (D.M. 941/2026, art. 10, c. 3). Senza data, chi è a pari punteggio al limite di una sede risulta "in bilico". Non viene mai mostrata.</p>
-  <input type="date" id="nascin" min="1940-01-01" max="2010-12-31" aria-label="Data di nascita"> <button class="link" id="nascgo">Salva</button><p class="err" id="nascerr" role="alert" style="padding:2px 0"></p></div>
+ <div class="card" id="nascprompt" style="display:none"><span class="lbl" id="nasctit">Aggiungi la data di nascita</span><p class="sub" id="nasctxt" style="margin:0 0 8px">A parità di punteggio conta chi è più giovane (D.M. 941/2026, art. 10, c. 3). Senza data, chi è a pari punteggio al limite di una sede risulta "in bilico". Non viene mai mostrata.</p>
+  <div class="nasc" data-modo="card"></div></div>
  <div class="card" id="mine"><span class="lbl">Il tuo codice personale</span><code class="codice" id="codice"></code><p class="sub" style="margin:0 0 8px"><b>Salvalo ora</b> (uno screenshot o una nota vanno bene). Con questo codice, o col link, recuperi e aggiorni la risposta da qualsiasi dispositivo, anche se perdi il browser. Non abbiamo nome né email: senza codice non si può recuperare. Non condividerlo: chi ce l'ha può modificare o cancellare la tua risposta.</p>
   <div class="tools"><button class="link" id="copycode">Copia codice</button><button class="link" id="copy">Copia link personale</button><button class="link" id="edit">Modifica i voti</button><button class="link" id="vaiuff">Voti ufficiali</button><button class="link" id="del" style="color:var(--no)">Cancella la mia risposta</button></div></div>
  <button class="cta" data-go="sedi">Guarda tutte le sedi</button>
@@ -132,7 +134,7 @@ body.solo nav,body.solo #rec,body.solo #form{display:none}body.solo main{padding
 <nav><button class="on" data-go="form">Il mio voto</button><button data-go="res">Risultato</button><button data-go="sedi">Sedi</button></nav>
 <script>
 const URL_DB="https://yegsofygrjfahtuxeqjg.supabase.co", KEY="sb_publishable_hj7oKkm_yHqaT7dAnJUeVA_AKnRtQhD";
-const SEDI={"med":[["bari","Bari",488,4],["basilicata-potenza","Basilicata · Potenza",93,0],["bologna-bologna","Bologna",425,10],["bologna-forli","Bologna · Forlì",195,5],["bologna-ravenna","Bologna · Ravenna",195,5],["brescia-brescia","Brescia",337,10],["cagliari-cagliari","Cagliari",335,5],["calabria-rende","Calabria · Rende",199,6],["campania-vanvitelli","Campania Vanvitelli",840,0],["catania-catania","Catania",560,0],["catanzaro","Catanzaro",606,52],["chieti-pescara-chieti","Chieti-Pescara · Chieti",336,10],["federico-ii","Federico II",825,10],["ferrara-ferrara","Ferrara",660,2],["firenze-firenze","Firenze",618,20],["foggia-foggia","Foggia",275,5],["genova-genova","Genova",369,5],["insubria-varese","Insubria · Varese",242,5],["l-aquila-l-aquila","L'Aquila",217,3],["messina","Messina",662,20],["milano-statale","Milano Statale",616,7],["milano-bicocca-monza","Milano-Bicocca · Monza",200,0],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",262,14],["molise-campobasso","Molise · Campobasso",211,5],["napoli-parthenope-napoli","Napoli Parthenope · Napoli",150,0],["padova","Padova",591,9],["palermo","Palermo",816,6],["parma-parma","Parma",350,27],["pavia-pavia","Pavia",437,2],["perugia","Perugia",478,22],["piemonte-orientale","Piemonte Orientale",308,17],["pisa-pisa","Pisa",361,4],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",402,0],["roma-la-sapienza","Roma La Sapienza",1832,86],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",573,7],["salento-lecce","Salento · Lecce",167,3],["salerno-baronissi","Salerno · Baronissi",220,0],["sassari-sassari","Sassari",241,5],["siena-siena","Siena",338,2],["torino","Torino",573,2],["trento-trento","Trento",80,0],["trieste-trieste","Trieste",220,0],["udine-udine","Udine",185,2],["verona","Verona",337,8]],"odo":[["bari","Bari",30,2],["bologna-bologna","Bologna",36,3],["brescia-brescia","Brescia",22,0],["cagliari-cagliari","Cagliari",25,1],["campania-vanvitelli","Campania Vanvitelli",55,0],["catania-catania","Catania",25,1],["catanzaro","Catanzaro",20,2],["chieti-pescara-chieti","Chieti-Pescara · Chieti",40,6],["federico-ii","Federico II",60,0],["ferrara-ferrara","Ferrara",15,0],["firenze-firenze","Firenze",33,2],["foggia-foggia","Foggia",50,0],["genova-genova","Genova",32,3],["insubria-varese","Insubria · Varese",20,1],["l-aquila-l-aquila","L'Aquila",26,4],["messina","Messina",50,0],["milano-statale","Milano Statale",60,0],["milano-bicocca-monza","Milano-Bicocca · Monza",30,1],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",20,0],["padova","Padova",25,2],["palermo","Palermo",19,1],["parma-parma","Parma",28,2],["pavia-pavia","Pavia",20,1],["perugia","Perugia",25,5],["pisa-pisa","Pisa",28,2],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",30,0],["roma-la-sapienza","Roma La Sapienza",60,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",65,2],["salerno-baronissi","Salerno · Baronissi",30,0],["sassari-sassari","Sassari",26,2],["torino","Torino",40,4],["trieste-trieste","Trieste",35,0],["verona","Verona",25,0]],"vet":[["bari","Bari",60,5],["bologna-ozzano-dell-emilia","Bologna · Ozzano dell'Emilia",110,10],["camerino-matelica","Camerino · Matelica",57,3],["federico-ii","Federico II",76,5],["messina","Messina",95,5],["milano-statale","Milano Statale",100,5],["padova","Padova",96,4],["palermo","Palermo",47,3],["parma-parma","Parma",75,3],["perugia","Perugia",84,2],["pisa-pisa","Pisa",75,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",80,0],["sassari-sassari","Sassari",56,4],["teramo-teramo","Teramo",70,10],["torino","Torino",120,4]]};
+const SEDI={"med":[["bari","Bari",400,4],["bari-taranto","Bari · Taranto",88,0],["basilicata-potenza","Basilicata · Potenza",93,0],["bologna-bologna","Bologna",425,10],["bologna-forli","Bologna · Forlì",195,5],["bologna-ravenna","Bologna · Ravenna",195,5],["brescia-brescia","Brescia",337,10],["cagliari-cagliari","Cagliari",335,5],["calabria-rende","Calabria · Rende",199,6],["campania-vanvitelli","Campania Vanvitelli · Napoli",360,0],["campania-vanvitelli-caserta","Campania Vanvitelli · Caserta",350,0],["campania-vanvitelli-castel-volturno","Campania Vanvitelli · Castel Volturno",130,0],["catania-catania","Catania",560,0],["catanzaro","Catanzaro",501,43],["catanzaro-crotone","Catanzaro · Crotone",105,9],["chieti-pescara-chieti","Chieti-Pescara · Chieti",336,10],["federico-ii","Federico II · Napoli, Medicina",575,10],["napoli-federico-ii-napoli-indirizzo-tecn","Federico II · Napoli, indirizzo tecnologico (MediTec)",160,0],["napoli-federico-ii-benevento-indirizzo-t","Federico II · Benevento, indirizzo tecnologico (MediTec)",90,0],["ferrara-ferrara","Ferrara",660,2],["firenze-firenze","Firenze",618,20],["foggia-foggia","Foggia",275,5],["genova-genova","Genova",369,5],["insubria-varese","Insubria · Varese",242,5],["l-aquila-l-aquila","L'Aquila",217,3],["messina","Messina · Medicina",565,20],["messina-messina-biotecnologico-medbiotec","Messina · Biotecnologico (MedBioTec)",97,0],["milano-statale","Milano Statale",616,7],["milano-bicocca-monza","Milano-Bicocca · Monza",200,0],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",262,14],["molise-campobasso","Molise · Campobasso",211,5],["napoli-parthenope-napoli","Napoli Parthenope · Napoli",150,0],["padova","Padova",494,6],["padova-treviso","Padova · Treviso",97,3],["palermo","Palermo · Medicina",568,0],["palermo-palermo-medit","Palermo · MedIT",78,2],["palermo-caltanissetta-medicina","Palermo · Caltanissetta, Medicina",98,2],["palermo-caltanissetta-medit","Palermo · Caltanissetta, MedIT",72,2],["parma-parma","Parma",350,27],["pavia-pavia","Pavia",437,2],["perugia","Perugia",346,18],["perugia-terni","Perugia · Terni",132,4],["piemonte-orientale-alessandria","Piemonte Orientale · Alessandria",150,4],["piemonte-orientale-novara","Piemonte Orientale · Novara",158,13],["pisa-pisa","Pisa",361,4],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",402,0],["roma-la-sapienza","Roma La Sapienza · Policlinico (canali A-D)",1108,64],["roma-la-sapienza-roma-riga-senza-lettera","Roma La Sapienza · Sant'Andrea",266,7],["roma-la-sapienza-roma-ht","Roma La Sapienza · HT",121,7],["roma-la-sapienza-latina-e","Roma La Sapienza · Polo Pontino (Latina)",223,3],["roma-la-sapienza-rieti-g","Roma La Sapienza · Rieti",114,5],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",573,7],["salento-lecce","Salento · Lecce",167,3],["salerno-baronissi","Salerno · Baronissi",220,0],["sassari-sassari","Sassari",241,5],["siena-siena","Siena",338,2],["torino","Torino",573,2],["trento-trento","Trento",80,0],["trieste-trieste","Trieste",220,0],["udine-udine","Udine",185,2],["verona","Verona",252,3],["verona-verona-indirizzo-tecnologico","Verona · indirizzo tecnologico",85,5]],"odo":[["bari","Bari",30,2],["bologna-bologna","Bologna",36,3],["brescia-brescia","Brescia",22,0],["cagliari-cagliari","Cagliari",25,1],["campania-vanvitelli","Campania Vanvitelli",55,0],["catania-catania","Catania",25,1],["catanzaro","Catanzaro",20,2],["chieti-pescara-chieti","Chieti-Pescara · Chieti",40,6],["federico-ii","Federico II",60,0],["ferrara-ferrara","Ferrara",15,0],["firenze-firenze","Firenze",33,2],["foggia-foggia","Foggia",50,0],["genova-genova","Genova",32,3],["insubria-varese","Insubria · Varese",20,1],["l-aquila-l-aquila","L'Aquila",26,4],["messina","Messina",50,0],["milano-statale","Milano Statale",60,0],["milano-bicocca-monza","Milano-Bicocca · Monza",30,1],["modena-e-reggio-emilia-modena","Modena e Reggio Emilia · Modena",20,0],["padova","Padova",25,2],["palermo","Palermo",19,1],["parma-parma","Parma",28,2],["pavia-pavia","Pavia",20,1],["perugia","Perugia",25,5],["pisa-pisa","Pisa",28,2],["politecnica-delle-marche-ancona","Politecnica delle Marche · Ancona",30,0],["roma-la-sapienza","Roma La Sapienza",60,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",65,2],["salerno-baronissi","Salerno · Baronissi",30,0],["sassari-sassari","Sassari",26,2],["torino","Torino",40,4],["trieste-trieste","Trieste",35,0],["verona","Verona",25,0]],"vet":[["bari","Bari",60,5],["bologna-ozzano-dell-emilia","Bologna · Ozzano dell'Emilia",110,10],["camerino-matelica","Camerino · Matelica",57,3],["federico-ii","Federico II",76,5],["messina","Messina",95,5],["milano-statale","Milano Statale",100,5],["padova","Padova",96,4],["palermo","Palermo",47,3],["parma-parma","Parma",75,3],["perugia","Perugia",84,2],["pisa-pisa","Pisa",75,3],["roma-tor-vergata-roma","Roma Tor Vergata · Roma",80,0],["sassari-sassari","Sassari",56,4],["teramo-teramo","Teramo",70,10],["torino","Torino",120,4]]};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const fmt=x=>String(Math.round(x*10)/10).replace('.',','), int=x=>Math.round(x).toLocaleString('it-IT');
 const stato={corso:'med',cont:'ue',e1:{bio:null,chi:null,fis:null},o1:{bio:null,chi:null,fis:null},e2:{bio:null,chi:null,fis:null},o2:{bio:null,chi:null,fis:null},haNascita:false,salvata:null,vista:'med'};
@@ -171,10 +173,46 @@ function calcola(corso,cont,dati_){
   for(const x of Object.values(info)){x.straddle=x.occupati>=x.posti&&x.fuori.length>0&&x.fuori[0]===x.ultimo;if(x.straddle)x.bil=[...x.bilE,...x.bilF].filter(v=>v===x.ultimo).length}
   return {info,persone,n:righe.length,uff:righe.filter(r=>r[1]).length};
 }
+/* ---------- data di nascita: tre menu, mai preselezionati; la data non torna mai dal server (si sa solo se c'è) ---------- */
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const opt=(v,t)=>`<option value="${v}">${t}</option>`;
+const NASC_HTML=`<div class="dn"><select class="nd" aria-label="Giorno">${opt('','Giorno')}${Array.from({length:31},(_,i)=>opt(i+1,i+1)).join('')}</select><select class="nm" aria-label="Mese">${opt('','Mese')}${MESI.map((m,i)=>opt(i+1,m)).join('')}</select><select class="ny" aria-label="Anno">${opt('','Anno')}${Array.from({length:71},(_,i)=>opt(2010-i,2010-i)).join('')}</select></div>`;
+function rendiNascita(){
+  const salvata=stato.haNascita&&!stato.modNasc;
+  for(const w of $$('.nasc')){
+    const card=w.dataset.modo==='card',chiave=(salvata?'s':'m')+(stato.haNascita?'1':'0');
+    if(w.dataset.k===chiave)continue; w.dataset.k=chiave;   // non ricostruire se nulla è cambiato (non perdere la scelta in corso)
+    w.innerHTML=salvata?`<div class="nsalvata"><span>Data di nascita salvata ✓</span><button class="link nmod" type="button">Modifica</button></div>`
+      :NASC_HTML+(card?`<div class="nbtn"><button class="link nsave" type="button">Salva</button>${stato.haNascita?'<button class="link nann" type="button">Annulla</button>':''}</div><p class="err nerr" role="alert" style="padding:2px 0"></p>`:(stato.haNascita?'<div class="nbtn"><button class="link nann" type="button">Annulla</button></div>':''));
+  }
+  const c=$('#nascprompt');c.querySelector('#nasctit').textContent=stato.haNascita?'Data di nascita':'Aggiungi la data di nascita';$('#nasctxt').style.display=salvata?'none':'';
+}
+// legge i tre menu: null = vuoti; errore se incompleti o se il giorno non esiste (es. 31 febbraio)
+function leggiNascita(w){
+  const g=w.querySelector('.nd'),m=w.querySelector('.nm'),y=w.querySelector('.ny');if(!g)return {v:null};
+  const [d,mo,a]=[g.value,m.value,y.value];
+  if(!d&&!mo&&!a)return {v:null};
+  if(!d||!mo||!a)return {err:'Scegli giorno, mese e anno, oppure lascia vuoto.'};
+  const dt=new Date(Date.UTC(+a,+mo-1,+d));
+  if(dt.getUTCFullYear()!==+a||dt.getUTCMonth()!==+mo-1||dt.getUTCDate()!==+d)return {err:'Questa data non esiste: controlla giorno e mese.'};
+  return {v:`${a}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`};
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.nasc button');if(!b)return;
+  if(b.classList.contains('nmod')){stato.modNasc=true;rendiNascita();return}
+  if(b.classList.contains('nann')){stato.modNasc=false;rendiNascita();return}
+  if(b.classList.contains('nsave')){
+    const w=b.closest('.nasc'),er=w.querySelector('.nerr'),r=leggiNascita(w);er.textContent='';
+    if(r.err||!r.v){er.textContent=r.err||'Scegli giorno, mese e anno.';return}
+    b.disabled=true;
+    try{await rpc('salva_nascita',{p_token:token,p_nascita:r.v});stato.haNascita=true;stato.modNasc=false;rendiNascita();modificato();await vai('res')}
+    catch(x){er.textContent='Non sono riuscito a salvare la data di nascita ('+x.message+'). Riprova.';b.disabled=false}
+  }
+});
 // la mia riga nell'ordine del server: stesso punteggio e stesse sedi; se ce ne sono di identiche, quella con o senza data di nascita come la mia
 const mioIo=(d,m)=>{const c=d.persone.filter(p=>p.s===m.s&&p.prefs.join()===m.prefs.join());return c.find(p=>p.b===!stato.haNascita)||c[0]};
 // id vecchi -> università (finché il database non è stato rimappato; poi non cambia nulla)
-const SEDI_UNITE={"bari-bari":"bari","bari-taranto":"bari","campania-vanvitelli-caserta":"campania-vanvitelli","campania-vanvitelli-castel-volturno":"campania-vanvitelli","campania-vanvitelli-napoli":"campania-vanvitelli","catanzaro-catanzaro":"catanzaro","catanzaro-crotone":"catanzaro","messina-messina":"messina","messina-messina-biotecnologico-medbiotec":"messina","messina-messina-medicina":"messina","milano-statale-lodi":"milano-statale","milano-statale-milano":"milano-statale","milano-statale-polo-centrale":"milano-statale","milano-statale-polo-san-paolo":"milano-statale","milano-statale-polo-vialba":"milano-statale","napoli-federico-ii-benevento-indirizzo-t":"federico-ii","napoli-federico-ii-napoli":"federico-ii","napoli-federico-ii-napoli-indirizzo-tecn":"federico-ii","napoli-federico-ii-napoli-medicina":"federico-ii","padova-legnaro":"padova","padova-padova":"padova","padova-padova-med-2":"padova","padova-padova-med-3":"padova","padova-padova-med-4":"padova","padova-treviso":"padova","palermo-caltanissetta-medicina":"palermo","palermo-caltanissetta-medit":"palermo","palermo-palermo":"palermo","palermo-palermo-medicina":"palermo","palermo-palermo-medit":"palermo","perugia-perugia":"perugia","perugia-terni":"perugia","piemonte-orientale-alessandria":"piemonte-orientale","piemonte-orientale-novara":"piemonte-orientale","roma-la-sapienza-latina-e":"roma-la-sapienza","roma-la-sapienza-rieti-g":"roma-la-sapienza","roma-la-sapienza-roma":"roma-la-sapienza","roma-la-sapienza-roma-a":"roma-la-sapienza","roma-la-sapienza-roma-b":"roma-la-sapienza","roma-la-sapienza-roma-c":"roma-la-sapienza","roma-la-sapienza-roma-d":"roma-la-sapienza","roma-la-sapienza-roma-ht":"roma-la-sapienza","roma-la-sapienza-roma-riga-senza-lettera":"roma-la-sapienza","torino-grugliasco":"torino","torino-torino":"torino","verona-verona":"verona","verona-verona-indirizzo-tecnologico":"verona"};
+const SEDI_UNITE={"bari-bari":"bari","campania-vanvitelli-napoli":"campania-vanvitelli","catanzaro-catanzaro":"catanzaro","messina-messina":"messina","messina-messina-medicina":"messina","milano-statale-lodi":"milano-statale","milano-statale-milano":"milano-statale","milano-statale-polo-centrale":"milano-statale","milano-statale-polo-san-paolo":"milano-statale","milano-statale-polo-vialba":"milano-statale","napoli-federico-ii-napoli":"federico-ii","napoli-federico-ii-napoli-medicina":"federico-ii","padova-legnaro":"padova","padova-padova":"padova","padova-padova-med-2":"padova","padova-padova-med-3":"padova","padova-padova-med-4":"padova","palermo-palermo":"palermo","palermo-palermo-medicina":"palermo","perugia-perugia":"perugia","roma-la-sapienza-roma":"roma-la-sapienza","roma-la-sapienza-roma-a":"roma-la-sapienza","roma-la-sapienza-roma-b":"roma-la-sapienza","roma-la-sapienza-roma-c":"roma-la-sapienza","roma-la-sapienza-roma-d":"roma-la-sapienza","torino-grugliasco":"torino","torino-torino":"torino","verona-verona":"verona"};
 const unisci=prefs=>{const v=[];for(const id of prefs){const n=SEDI_UNITE[id]||id;if(!v.includes(n))v.push(n)}return v};
 const cache={};
 // La CDN tiene la classifica per 60 s: dopo che l'utente ha salvato o cancellato, per 65 s
@@ -239,13 +277,14 @@ $('#go').onclick=async()=>{
   const arr=g=>Object.keys(MATERIE).map(k=>stato[g][k]), vuoto=g=>arr(g).every(x=>x===null);
   if(vuoto('e1')&&(!fase2()||vuoto('e2'))&&vuoto('o1')&&vuoto('o2')){err.textContent='Inserisci almeno un voto.';return}
   if(!prefs.length){err.textContent='Scegli almeno la tua prima sede.';return}
-  const nasc=$('#nasc').value||null;
+  const rn=leggiNascita($('#nascbox .nasc'));if(rn.err){err.textContent=rn.err;return}
+  const nasc=rn.v||null;
   $('#go').disabled=true;$('#go').textContent='Invio…';
   try{
     await assicuraToken();
     // un solo salvataggio: crea la risposta o aggiorna quella di questo codice (mai due). Gli array null = "lascia com'è"
     await rpc('salva3',{p_token:token,p_corso:stato.corso,p_contingente:stato.cont,p_e1:arr('e1'),p_o1:null,p_e2:fase2()?arr('e2'):null,p_o2:null,p_nascita:nasc,p_prefs:prefs});
-    if(nasc){stato.haNascita=true;$('#nasc').value=''}
+    if(nasc){stato.haNascita=true;stato.modNasc=false;rendiNascita()}
     stato.salvata={corso:stato.corso,cont:stato.cont,s:punteggio(votiEff()),prefs};stato.vista=stato.corso;
     mem.set(token);fissaCookie();modificato();
     $('#go').textContent='Aggiorna la mia risposta';await vai('res');
@@ -258,7 +297,7 @@ async function risultato(){
   const m=stato.salvata,pill=(t,c)=>{$('#vpill').textContent=t;$('#vpill').className='pill '+c};
   $('#mine').style.display=$('#stats').style.display=m?'':'none';$('#scelte').style.display='none';
   if(!m){pill('Ancora niente','q');$('#where').textContent='Inserisci i tuoi voti';$('#why').textContent='Poi qui vedi dove entreresti.';return}
-  $('#codice').textContent=token?fmtCodice(token):'';$('#nascprompt').style.display=stato.haNascita?'none':'';
+  $('#codice').textContent=token?fmtCodice(token):'';$('#nascprompt').style.display='';rendiNascita();
   $('#s2').textContent=m.s?fmt(m.s):'—';$('#pos').textContent='—';$('#posn').textContent='';
   const d=await dati(m.corso,m.cont);
   if(!m.s){pill('Fuori graduatoria','no');$('#where').textContent='Serve almeno un 18';$('#why').textContent='La tua risposta è salvata: aggiornala dopo il secondo appello.';return}
@@ -298,7 +337,7 @@ function votiSede(x,d,m){
 async function elenco(){
   const c=stato.vista,cont=stato.salvata?.corso===c?stato.salvata.cont:stato.cont;segna('corso2',c);
   const d=await dati(c,cont),mia=stato.salvata?.corso===c?stato.salvata.prefs[0]:null;
-  $('#meta').textContent=`${int(d.n)} rispost${d.n===1?'a':'e'} · ${int(d.uff)} con voti ufficiali · ${int(d.n-d.uff)} con voti stimati · ${cont==='ue'?'UE e residenti':'non UE all\'estero'}`;
+  $('#meta').textContent=`${int(d.n)} rispost${d.n===1?'a':'e'} · ${int(d.uff)} con voti ufficiali · ${cont==='ue'?'UE e residenti':'non UE all\'estero'}`;
   const pieno=x=>x.occupati>=x.posti, righe=Object.values(d.info);
   righe.sort($('#ord').value==='n'?(a,b)=>a.nome.localeCompare(b.nome,'it'):(a,b)=>pieno(b)-pieno(a)||(b.ultimo??-1)-(a.ultimo??-1)||a.nome.localeCompare(b.nome,'it'));
   const m=stato.salvata?.corso===c?stato.salvata:null;
@@ -344,23 +383,17 @@ $('#ugo').onclick=async()=>{
     $('#ugo').disabled=false;await vai('res');
   }catch(x){e.textContent='Non sono riuscito a salvare: '+x.message;$('#ugo').disabled=false}
 };
-$('#nascgo').onclick=async()=>{
-  const e=$('#nascerr'),v=$('#nascin').value;e.textContent='';
-  if(!v){e.textContent='Scegli la data.';return}
-  try{await rpc('salva_nascita',{p_token:token,p_nascita:v});stato.haNascita=true;$('#nascin').value='';modificato();await vai('res')}
-  catch(x){e.textContent='Non sono riuscito a salvare: '+x.message}
-};
 async function copia(testo,btn){try{await navigator.clipboard.writeText(testo);btn.textContent='Copiato ✓'}catch(e){prompt('Copia questo link',testo)}}
 $('#copy').onclick=e=>copia(location.origin+location.pathname+'#t='+token,e.target);
 $('#copycode').onclick=e=>copia(fmtCodice(token),e.target);
 $('#share').onclick=async e=>{const url=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'Filtrometro',text:'Metti i voti del semestre filtro e guarda i cutoff stimati',url})}catch(_){}}else copia(url,e.target)};
-$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}await fetch('/api/sessione',{method:'DELETE'}).catch(()=>{});mem.del();token=null;stato.salvata=null;modificato();$('#go').textContent='Entra in classifica';vai('form')};
+$('#del').onclick=async()=>{if(!confirm('Cancellare la tua risposta?'))return;try{await rpc('cancella',{p_token:token})}catch(e){alert('Non riuscito, riprova.');return}await fetch('/api/sessione',{method:'DELETE'}).catch(()=>{});mem.del();token=null;stato.salvata=null;stato.haNascita=false;stato.modNasc=false;rendiNascita();modificato();$('#go').textContent='Entra in classifica';vai('form')};
 
-mostraPrefs();mostraVoti();fasi();
+mostraPrefs();mostraVoti();fasi();rendiNascita();
 function applica(r,senzaVai){
   stato.corso=stato.vista=r.corso;stato.cont=r.contingente;
   const o=a=>({bio:a[0]===null?null:+a[0],chi:a[1]===null?null:+a[1],fis:a[2]===null?null:+a[2]});
-  stato.e1=o(r.e1);stato.o1=o(r.o1);stato.e2=o(r.e2);stato.o2=o(r.o2);stato.haNascita=!!r.ha_nascita;
+  stato.e1=o(r.e1);stato.o1=o(r.o1);stato.e2=o(r.e2);stato.o2=o(r.o2);stato.haNascita=!!r.ha_nascita;stato.modNasc=false;rendiNascita();
   segna('corso',r.corso);segna('cont',r.contingente);const pr=unisci(r.prefs);mostraPrefs(pr);mostraVoti();
   stato.salvata={corso:r.corso,cont:r.contingente,s:punteggio(votiEff()),prefs:pr};
   $('#go').textContent='Aggiorna la mia risposta';if(!senzaVai)vai('res');
